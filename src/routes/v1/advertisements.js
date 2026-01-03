@@ -1,5 +1,4 @@
 const express = require('express');
-const passport = require('passport')
 
 const fileMulter = require('../../middleware/file');
 const { 
@@ -15,7 +14,6 @@ advertisementRoute.get('/:id', advertisementByIdController);
 
 advertisementRoute.post(
   '/', 
-  passport.authenticate('local', { session: true }), 
   fileMulter.array('files', 3),
   advertisementCreateController
 );

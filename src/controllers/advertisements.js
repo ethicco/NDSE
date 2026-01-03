@@ -53,11 +53,18 @@ const advertisementCreateController = async (req, res) => {
     });
   }
 
+  if (!req.user) {
+    return res.status(401).json({
+      error: "Вы не авторизованы",
+      status: "error"
+    });
+  }
+
   const advertisement = await createAdvertisement({
     shortTitle,
     description,
     images: req.files.map(file => file.path),
-    userId: req.user.id,
+    user: req.user.id,
   })
 
   return res.status(201).json({

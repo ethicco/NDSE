@@ -17,7 +17,7 @@ const advertisementScheme = new Schema({
     required: false,
     trim: true
   },
-  userId: {
+  user: {
     type: Schema.Types.ObjectId,
     ref: UserModel,
     required: true,
@@ -30,6 +30,7 @@ const advertisementScheme = new Schema({
   isDeleted: {
     type: Boolean,
     required: true,
+    default: false,
   }
 }, {
   timestamps: true,
