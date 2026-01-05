@@ -2,6 +2,7 @@ const {
   getAdvertisementList, 
   getAdvertisementById,
   createAdvertisement,
+  removeAdvertisement,
 } = require('../services/advertisements');
 
 const advertisementsController = async (req, res) => {
@@ -80,9 +81,34 @@ const advertisementCreateController = async (req, res) => {
   })
 }
 
+const advertisementRemoveByIdController = async (req, res) => {
+  const advertisement = await getAdvertisementById(req.params.id);
+
+  if (!req.user) {
+    return res.status(401).json({
+      error: "Вы не авторизованы",
+      status: "error"
+    });
+  }
+
+  if(req.user.id !== advertisement.user.id) {
+    return res.status(403).json({
+      error: "Доступ запрещен",
+      status: "error"
+    });
+  }
+
+  await removeAdvertisement(req.params.id);
+
+  return res.status(200).json({
+    status: "ok",
+  })
+}
+
 
 module.exports = { 
   advertisementsController,
   advertisementByIdController,
   advertisementCreateController,
+  advertisementRemoveByIdController,
 };

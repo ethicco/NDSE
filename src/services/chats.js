@@ -1,25 +1,28 @@
 const ChatModel = require('../models/chats')
 
-const getChat = (users) => {
-  return ChatModel.findOne({ users });
+const getChat = (author, receiver) => {
+  return ChatModel.findOne({ users: [author, receiver] }).select(['id']);
 }
 
-const createMessage = async (data) => {
-  return ChatModel.create({
-    users: [data.authorId, data.receiverId],
-    messages: {
-      author: authorId,
-      text: data.text,
-    }
-  })
+const createChat = async (users) => {
+  return ChatModel.create({ users });
 }
 
-const messageHistoryList = async (id) => {
-  return ChatModel.findById(id)
+const sendMessage = async (chatId, author, text) => {
+  return ChatModel.updateOne(
+    { _id: chatId }, 
+    { $push: { messages: { author, text } } },
+    { new: true }
+  )
+}
+
+const getChatById = async (id) => {
+  return ChatModel.findById(id);
 }
 
 module.exports = {
   getChat,
-  createMessage,
-  messageHistoryList
+  createChat,
+  sendMessage,
+  getChatById
 }

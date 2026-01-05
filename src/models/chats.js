@@ -28,16 +28,18 @@ const MessageScheme = new Schema({
 const chatScheme = new Schema({
   users: [{
     type: Schema.Types.ObjectId,
-    validate: {
-      validator: (arr) => arr.length === 2,
-      message: "Требуется ровно 2 пользователя"
-    },
+    ref: UserModel,
     required: true
   }],
   messages: {
     type: [MessageScheme],
     required: false,
   }
-}, { timestamps: { createdAt: true, updatedAt: false }})
+}, { timestamps: { createdAt: true, updatedAt: false }});
+
+chatScheme.index({ users: 1 }, {
+  unique: true,
+  partialFilterExpression: {users: { $size: 2 }}
+})
 
 module.exports = model('Chat', chatScheme);

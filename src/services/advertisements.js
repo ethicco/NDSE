@@ -1,7 +1,7 @@
 const AdvertisementModel = require('../models/advertisements')
 
 const getAdvertisementList = async (params) => {
-  return AdvertisementModel.find({...params, isDeleted: true }).populate('user', ['id', 'name']);
+  return AdvertisementModel.find({...params, isDeleted: false }).populate('user', ['id', 'name']);
 }
 
 const getAdvertisementById = async (id) => {
